@@ -1,14 +1,9 @@
-# Local data directory
+# Data
 
-Raw input files are not included in the GitHub source release. Obtain each dataset from its original provider and observe the original licensing and access requirements. Place the required files here using the names below.
-
-Core inputs used by different analyses:
-
-- `Raw.csv`, `Fix.csv` - recorded Pixel Watch GNSS observations and Android fixes.
-- `Sta23062.sp3` - GNSS precise ephemeris used by measured Doppler analysis.
-- `input_2023_w01.csv` - NFL tracking input used by the simulation and sampling analyses.
-- `PPK_expe_AG.rg`, `PPK_expe_AG.rss` - supplementary NovAtel/Waypoint trajectory/reference files, where available.
-- SnapperGPS datasets - use `phase4_fetch_snapper_subset.py` for the subset retrieval workflow; additional reference tracks may be needed.
-- GEDVM smartphone logs and GNSS/INS references — extract the GEDVM data set into `gedvm_dataset-main/` at repository root for `phase13_gedvm_validation.py`.
-
-The work uses multiple independent datasets. The measured driving-speed comparison, walking-position comparison, and NFL reference motion are distinct experiments. Actual NFL satellite observations and stadium roof measurements are nott in these inputs; those are simulated.
+* [Grenier et al. (2024)](https://zenodo.org/records/12566912): `Raw.csv`, `Fix.csv`, `PPK_expe_AG.rg` and `PPK_expe_AG.rss` in `data/`.
+* Precise satellite ephemeris: `data/Sta23062.sp3`.
+* [NFL Big Data Bowl 2026](https://www.kaggle.com/competitions/nfl-big-data-bowl-2026-analytics): `data/input_2023_w01.csv`.
+* [SnapperGPS](https://github.com/JonasBchrt/snapshot-gnss-data-2): retrieve fixes and RTK tracks with `phase4_fetch_snapper_subset.py` (include `w02`, `w03` and `w06`).
+* [GEDVM](https://github.com/YangRiverJiang/gedvm_dataset): extract the dataset into `gedvm_dataset-main/` at the repository root.
+* Raw inputs are not included. Obtain them from the original providers and follow their access and licensing terms.
+* NFL Doppler and roof obstruction are simulated. Driving speed and walking position comparisons are separate experiments.
